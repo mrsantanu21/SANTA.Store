@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANTA.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --brand-accent: #4a642ae8;
+        }
+        body {
+            font-family: 'Satoshi', sans-serif;
+            background-color: #09090b;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6, .display-font {
+            font-family: 'Cabinet Grotesk', sans-serif;
+        }
+        
+        /* Custom Animations */
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        @keyframes float-fast {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            50% { transform: translateY(-15px) rotate(-3deg) scale(1.02); }
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes gradient-x {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+        .animate-float-fast { animation: float-fast 5s ease-in-out infinite; }
+        .animate-spin-slow { animation: spin-slow 20s linear infinite; }
+        .animate-gradient-x { 
+            background-size: 200% 200%;
+            animation: gradient-x 15s ease infinite; 
+        }
+
+        /* 3D Scene Specifics */
+        .scene-3d {
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+        .object-3d {
+            transform: rotateX(10deg) rotateY(-15deg);
+            transition: transform 0.5s ease-out;
+        }
+        .scene-3d:hover .object-3d {
+            transform: rotateX(5deg) rotateY(-5deg) translateZ(50px);
+        }
+        
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-border" id="cursor-border"></div>
+
+    <div class="min-h-screen flex flex-col relative w-full">
+        
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 w-full z-50 mix-blend-difference">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-24 flex items-center justify-between">
+                <a href="#" id="nav-logo" class="display-font text-3xl font-extrabold tracking-tighter text-white">
+                    SANTA<span class="text-[#e1ff00]">.</span>
+                </a>
+                
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
+                    <a href="#" id="nav-shop" class="hover:text-white transition-colors">Shop</a>
+                    <a href="#collections" id="nav-collections" class="hover:text-white transition-colors">Collections</a>
+                    <a href="#journal" id="nav-journal" class="hover:text-white transition-colors">Journal</a>
+                    <a href="#" id="nav-about-trigger" class="hover:text-white transition-colors">About</a>
+                </div>
+
+                <div class="flex items-center gap-6 text-white">
+                    <button id="btn-search" class="hover:text-[#e1ff00] transition-colors">
+                        <iconify-icon icon="lucide:search" width="24"></iconify-icon>
+                    </button>
+                    <a href="account.html" id="btn-account" class="hover:text-[#e1ff00] transition-colors hidden sm:block">
+                        <iconify-icon icon="lucide:user" width="24"></iconify-icon>
+                    </a>
+                    <a href="wishlist.html" id="btn-wishlist" class="hover:text-[#e1ff00] transition-colors hidden sm:block relative">
+                        <iconify-icon icon="lucide:heart" width="24"></iconify-icon>
+                        <span class="cart-badge absolute -top-1 -right-1 w-4 h-4 bg-[#e1ff00] text-black text-[10px] font-bold flex items-center justify-center rounded-full">4</span>
+                    </a>
+                    <button id="btn-cart" class="hover:text-[#e1ff00] transition-colors relative">
+                        <iconify-icon icon="lucide:shopping-cart" width="24"></iconify-icon>
+                        <span class="cart-badge absolute -top-1 -right-1 w-4 h-4 bg-[#e1ff00] text-black text-[10px] font-bold flex items-center justify-center rounded-full">2</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header class="relative min-h-screen flex items-center overflow-hidden bg-zinc-950 pt-24 spotlight-container">
+            <!-- Ambient Background Effects / Spotlight -->
+            <div class="spotlight-overlay">
+                <div class="spotlight spotlight-left"></div>
+                <div class="spotlight spotlight-mid"></div>
+                <div class="spotlight spotlight-right"></div>
+            </div>
+
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10 spotlight-content">
+                
+                <!-- Text Content -->
+                <div class="flex flex-col items-start gap-8 z-20">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md">
+                        <span class="w-2 h-2 rounded-full bg-[#e1ff00] animate-pulse"></span>
+                        <span class="text-xs font-medium uppercase tracking-wider text-white/80">New Collection 2024</span>
+                    </div>
+                    
+                    <h1 class="display-font text-6xl md:text-8xl lg:text-[120px] leading-[0.85] font-extrabold tracking-tighter">
+                        FUTURE
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-400 to-zinc-600 animate-gradient-x">
+                            AESTHETIC
+                        </span>
+                    </h1>
+                    
+                    <p class="text-lg md:text-xl text-zinc-400 max-w-md font-medium leading-relaxed">
+                        Experience the next generation of lifestyle tech. Immersive design meets unparalleled performance in our latest drops.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-4 mt-4 w-full sm:w-auto">
+                        <a href="#explore" id="hero-cta-primary" class="w-full sm:w-auto px-8 py-4 bg-[#e1ff00] text-black font-bold rounded-full hover:bg-white transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                            Explore 3D Catalog
+                            <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+                        </a>
+                        <button id="hero-cta-secondary" class="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/20 text-white font-bold rounded-full hover:bg-white/5 transition-all flex items-center justify-center gap-2">
+                            <iconify-icon icon="lucide:play-circle"></iconify-icon>
+                            Watch Film
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3D Showcase Area -->
+                <div class="relative h-[600px] w-full scene-3d flex items-center justify-center hidden md:flex">
+                    <!-- Decorative floating ring -->
+                    <div class="absolute w-[500px] h-[500px] border border-white/10 rounded-full animate-spin-slow" style="transform: rotateX(60deg);"></div>
+                    <div class="absolute w-[350px] h-[350px] border border-[#e1ff00]/20 rounded-full animate-spin-slow" style="animation-direction: reverse; transform: rotateX(60deg);"></div>
+                    
+                    <!-- Main 3D Object Container -->
+                    <div class="relative w-[400px] h-[400px] object-3d animate-float-slow">
+                        <!-- Main Image (Placeholder for actual 3D render) -->
+                        <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=1000&auto=format&fit=crop" alt="Premium Headphones" class="w-full h-full object-contain drop-shadow-[0_30px_50px_rgba(0,0,0,0.8)] z-20 relative mix-blend-lighten">
+                        
+                        <!-- Floating Glass Cards (UI Depth Elements) -->
+                        <div class="absolute -right-12 top-1/4 bg-black/40 backdrop-blur-xl border border-white/10 p-4 rounded-2xl animate-float-fast shadow-2xl z-30" style="transform: translateZ(60px);">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center">
+                                    <iconify-icon icon="lucide:battery-charging" class="text-[#e1ff00]"></iconify-icon>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-zinc-400">Battery Life</p>
+                                    <p class="font-bold font-display text-lg">40 Hours</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="absolute -left-8 bottom-1/4 bg-black/40 backdrop-blur-xl border border-white/10 px-6 py-3 rounded-full animate-float-slow shadow-2xl z-30" style="animation-delay: -2s; transform: translateZ(40px);">
+                            <p class="font-display font-bold text-xl">$299.00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40 animate-bounce">
+                <span class="text-xs uppercase tracking-widest">Scroll</span>
+                <iconify-icon icon="lucide:chevron-down"></iconify-icon>
+            </div>
+        </header>
+
+        <!-- Featured Collections (Bento Box) -->
+        <section id="collections" class="py-32 bg-zinc-950 relative z-10 border-t border-white/5">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <h2 class="display-font text-4xl md:text-5xl font-bold mb-4">CURATED<br><span class="text-zinc-500">SPACES</span></h2>
+                    </div>
+                    <a href="#" id="link-all-collections" class="hidden md:flex items-center gap-2 text-sm font-medium hover:text-[#e1ff00] transition-colors pb-2 border-b border-transparent hover:border-[#e1ff00]">
+                        View All Collections <iconify-icon icon="lucide:arrow-up-right"></iconify-icon>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-4 h-auto md:h-[600px]">
+                    <!-- Bento Item 1 (Large) -->
+                    <a href="#" id="bento-1" class="group relative md:col-span-2 md:row-span-2 rounded-3xl overflow-hidden bg-zinc-900 block">
+                        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1600&auto=format&fit=crop" alt="Streetwear" class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-8">
+                            <span class="px-3 py-1 bg-white/10 backdrop-blur-md rounded-full text-xs font-bold uppercase tracking-wider mb-4 inline-block">FW24</span>
+                            <h3 class="display-font text-4xl font-bold mb-2">Urban Protocol</h3>
+                            <p class="text-zinc-300 max-w-sm">Technical apparel designed for the modern metropolis.</p>
+                        </div>
+                        <div class="absolute top-8 right-8 w-12 h-12 bg-white text-black rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                            <iconify-icon icon="lucide:arrow-up-right" width="24"></iconify-icon>
+                        </div>
+                    </a>
+
+                    <!-- Bento Item 2 -->
+                    <a href="#" id="bento-2" class="group relative rounded-3xl overflow-hidden bg-zinc-900 block min-h-[250px]">
+                        <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?q=80&w=800&auto=format&fit=crop" alt="Minimal Tech" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-700 ease-in-out">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="display-font text-2xl font-bold">Desk Objects</h3>
+                        </div>
+                    </a>
+
+                    <!-- Bento Item 3 -->
+                    <a href="#" id="bento-3" class="group relative rounded-3xl overflow-hidden bg-[#e1ff00] text-black block min-h-[250px] p-6 flex flex-col justify-between">
+                        <div>
+                            <h3 class="display-font text-3xl font-extrabold leading-tight">MEMBER<br>EXCLUSIVES</h3>
+                            <p class="mt-2 text-black/70 font-medium">Unlock limited edition 3D collectibles.</p>
+                        </div>
+                        <div class="self-end w-12 h-12 bg-black text-white rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <iconify-icon icon="lucide:key" width="20"></iconify-icon>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section class="py-32 bg-white text-zinc-950 relative z-10">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+                    <div>
+                        <h2 class="display-font text-5xl font-bold mb-4 tracking-tight">NEW ARRIVALS</h2>
+                        <div class="flex gap-4">
+                            <button id="filter-all" data-filter="all" class="px-4 py-2 bg-black text-white rounded-full text-sm font-medium">All</button>
+                            <button id="filter-tech" data-filter="Tech" class="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 rounded-full text-sm font-medium transition-colors">Tech</button>
+                            <button id="filter-apparel" data-filter="Apparel" class="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 rounded-full text-sm font-medium transition-colors">Apparel</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="grid-view" class="p-2 text-black bg-zinc-100 rounded-md"><iconify-icon icon="lucide:grid-3x3" width="24"></iconify-icon></button>
+                        <button id="list-view" class="p-2 text-zinc-400 hover:text-black hover:bg-zinc-100 rounded-md transition-colors"><iconify-icon icon="lucide:layout-list" width="24"></iconify-icon></button>
+                    </div>
+                </div>
+
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="col-span-full text-center text-zinc-500 py-10">Loading products...</div>
+                </div>
+                
+                <div class="mt-16 text-center">
+                    <a href="#all-products" id="link-all-products" class="inline-flex items-center gap-2 px-8 py-4 border border-zinc-200 rounded-full font-bold hover:bg-black hover:text-white transition-all">
+                        View All Products
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews (Marquee style) -->
+        <section class="py-24 bg-zinc-50 text-black overflow-hidden border-t border-zinc-200">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12 mb-12">
+                <h2 class="display-font text-3xl md:text-4xl font-bold text-center">WHAT THEY SAY</h2>
+            </div>
+            
+            <!-- Simple Flex container to simulate marquee for static HTML -->
+            <div class="flex gap-6 px-6 md:px-12 overflow-x-auto pb-8 snap-x">
+                <!-- Review 1 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-white p-8 rounded-2xl shadow-sm border border-zinc-100 snap-start shrink-0">
+                    <div class="flex text-[#e1ff00] mb-4">
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                    </div>
+                    <p class="text-lg font-medium mb-6 leading-relaxed">"The 3D preview feature on the product page is a game-changer. I knew exactly what I was getting before it arrived. Premium quality all around."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-200 rounded-full"></div>
+                        <div>
+                            <p class="font-bold text-sm">Sarah Jenkins</p>
+                            <p class="text-zinc-500 text-xs">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-white p-8 rounded-2xl shadow-sm border border-zinc-100 snap-start shrink-0">
+                    <div class="flex text-[#e1ff00] mb-4">
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                    </div>
+                    <p class="text-lg font-medium mb-6 leading-relaxed">"Aesthetic meets functionality. The minimal design language of the store perfectly reflects the high-end products they curate. Fast shipping too."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-200 rounded-full"></div>
+                        <div>
+                            <p class="font-bold text-sm">Marcus Chen</p>
+                            <p class="text-zinc-500 text-xs">Tech Enthusiast</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-white p-8 rounded-2xl shadow-sm border border-zinc-100 snap-start shrink-0">
+                    <div class="flex text-[#e1ff00] mb-4">
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        <iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+                        <iconify-icon icon="lucide:star-half" class="fill-current"></iconify-icon>
+                    </div>
+                    <p class="text-lg font-medium mb-6 leading-relaxed">"Obsessed with the Urban Protocol collection. The materials are top-tier and the fit is incredibly precise. Customer service was also very responsive."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-zinc-200 rounded-full"></div>
+                        <div>
+                            <p class="font-bold text-sm">Elena Rostova</p>
+                            <p class="text-zinc-500 text-xs">Verified Buyer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journal Section -->
+        <section id="journal" class="py-32 bg-[#09090b] relative z-10 border-t border-white/5">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                    <div>
+                        <div class="page-hero__tag fade-in">
+                            <span class="page-hero__tag-dot"></span>
+                            EDITORIAL
+                        </div>
+                        <h2 class="section-heading fade-in">The Journal.</h2>
+                    </div>
+                    <a href="#" class="btn btn--outline fade-in shrink-0">View All Entries</a>
+                </div>
+                
+                <div id="journals-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="col-span-full text-center text-zinc-500 py-10">Loading journals...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer / Contact -->
+        <footer class="bg-zinc-950 text-white pt-24 pb-8 border-t border-white/10">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 mb-20">
+                    <!-- Brand -->
+                    <div class="lg:col-span-1">
+                        <a href="#" id="footer-logo" class="display-font text-4xl font-extrabold tracking-tighter mb-6 block">
+                            SANTA<span class="text-[#e1ff00]">.</span>
+                        </a>
+                        <p class="text-zinc-400 text-sm leading-relaxed max-w-xs">
+                            Curating the future of lifestyle tech and aesthetics. Designed for the bold, engineered for tomorrow.
+                        </p>
+                    </div>
+
+                    <!-- Links Group 1 -->
+                    <div>
+                        <h5 class="font-bold mb-6 tracking-wide">SHOP</h5>
+                        <ul class="space-y-4 text-zinc-400 text-sm">
+                            <li><a href="#" id="footer-shop-new" class="hover:text-white transition-colors">New Arrivals</a></li>
+                            <li><a href="#" id="footer-shop-tech" class="hover:text-white transition-colors">Tech & Audio</a></li>
+                            <li><a href="#" id="footer-shop-apparel" class="hover:text-white transition-colors">Apparel</a></li>
+                            <li><a href="#" id="footer-shop-sale" class="hover:text-[#e1ff00] transition-colors">Archive Sale</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Links Group 2 -->
+                    <div>
+                        <h5 class="font-bold mb-6 tracking-wide">SUPPORT</h5>
+                        <ul class="space-y-4 text-zinc-400 text-sm">
+                            <li><a href="#" id="footer-support-faq" class="hover:text-white transition-colors">FAQ</a></li>
+                            <li><a href="#" id="footer-support-shipping" class="hover:text-white transition-colors">Shipping & Returns</a></li>
+                            <li><a href="#" id="footer-support-track" class="hover:text-white transition-colors">Track Order</a></li>
+                            <li><a href="#" id="footer-support-contact" class="hover:text-white transition-colors">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div>
+                        <h5 class="font-bold mb-6 tracking-wide">STAY IN THE LOOP</h5>
+                        <p class="text-zinc-400 text-sm mb-4">Join our newsletter for exclusive drops and 3D previews.</p>
+                        <form class="flex items-center gap-2">
+                            <input type="email" placeholder="Enter your email" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-white transition-colors" required>
+                            <button type="submit" id="btn-subscribe" class="bg-white text-black px-4 py-3 rounded-lg hover:bg-zinc-200 transition-colors">
+                                <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+                            </button>
+                        </form>
+                        <div class="flex gap-4 mt-8">
+                            <a href="#" id="social-ig" class="text-zinc-500 hover:text-white transition-colors"><iconify-icon icon="mdi:instagram" width="24"></iconify-icon></a>
+                            <a href="#" id="social-tw" class="text-zinc-500 hover:text-white transition-colors"><iconify-icon icon="mdi:twitter" width="24"></iconify-icon></a>
+                            <a href="#" id="social-tt" class="text-zinc-500 hover:text-white transition-colors"><iconify-icon icon="mdi:tiktok" width="24"></iconify-icon></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-zinc-800 text-xs text-zinc-500">
+                    <p>&copy; 2026 SANTA Store. All rights reserved.</p>
+                    <div class="flex gap-6 mt-4 md:mt-0">
+                        <a href="#" id="legal-privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="#" id="legal-terms" class="hover:text-white transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer__header">
+            <h3 style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700;">Your Cart</h3>
+            <button class="cart-drawer__close" id="cart-drawer-close"><iconify-icon icon="lucide:x"></iconify-icon></button>
+        </div>
+        <div class="cart-drawer__items" id="cart-items">
+        </div>
+        <div class="cart-drawer__footer" id="cart-footer" style="display:none;">
+            <div class="cart-total">
+                <span style="color: #a1a1aa;">Total</span>
+                <span id="cart-total-price" style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700;">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn--accent" style="width:100%; text-align:center; display:block; padding: 1rem; border-radius: 9999px; background: #54732d; color: #fff; font-weight: 700; text-decoration: none;">Checkout</a>
+        </div>
+    </div>
+
+    <!-- Chat FAB -->
+    <button class="chat-fab" id="chat-fab" style="background: #54732d; color: #fff;">
+        <iconify-icon icon="lucide:message-square"></iconify-icon>
+    </button>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-window__header">
+            <div class="chat-window__title">
+                <div class="chat-window__avatar" style="background: #54732d; color: #fff;">S</div>
+                <div>
+                    <div class="chat-window__name">AI Concierge</div>
+                    <div class="chat-window__status">Online</div>
+                </div>
+            </div>
+            <button class="chat-close" id="chat-close"><iconify-icon icon="lucide:x"></iconify-icon></button>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Ask about materials, sizing...">
+            <button class="chat-send" id="chat-send" style="background: #54732d; color: #fff;"><iconify-icon icon="lucide:send"></iconify-icon></button>
+        </div>
+    </div>
+
+    <!-- About Drawer -->
+    <div class="about-drawer" id="about-drawer">
+        <div class="about-drawer__header">
+            <h3>Future Aesthetic</h3>
+            <button class="about-drawer__close" id="about-drawer-close">
+                <iconify-icon icon="lucide:x"></iconify-icon>
+            </button>
+        </div>
+        <div class="about-drawer__content">
+            <h4 class="text-2xl font-display font-bold mb-4">The Boundary Erased</h4>
+            <p class="text-zinc-400 mb-6 text-sm leading-relaxed">
+                SANTA. was born from a singular vision: to erase the boundary between high fashion and everyday technology. We don't just sell products; we curate artifacts for the modern era.
+            </p>
+            <p class="text-zinc-400 mb-6 text-sm leading-relaxed">
+                Our "Future Aesthetic" philosophy dictates that utility should never compromise beauty, and beauty must always serve a purpose. Welcome to the new standard.
+            </p>
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop" class="rounded-xl w-full object-cover aspect-video mt-8 mb-6" alt="Future Aesthetic">
+            <a href="about.html" class="btn btn--outline" style="width: 100%; justify-content: center;">Read Full Story</a>
+        </div>
+    </div>
+
+    <script type="module" src="firebase-config.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
+
+

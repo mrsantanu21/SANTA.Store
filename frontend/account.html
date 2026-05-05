@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANTA | Account Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background-color: #09090b;
+        }
+        
+        /* Hide scrollbar for clean look */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Toggle Switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: var(--accent);
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: var(--accent);
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-border" id="cursor-border"></div>
+
+    <div class="min-h-screen flex flex-col relative w-full">
+        
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 w-full z-50 mix-blend-difference">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-24 flex items-center justify-between">
+                <a href="index.html" id="nav-logo" class="display-font text-3xl font-extrabold tracking-tighter text-white">
+                    SANTA<span class="text-[#e1ff00]">.</span>
+                </a>
+                
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
+                    <a href="index.html" id="nav-shop" class="hover:text-white transition-colors">Shop</a>
+                    <a href="index.html#collections" id="nav-collections" class="hover:text-white transition-colors">Collections</a>
+                    <a href="index.html#journal" id="nav-journal" class="hover:text-white transition-colors">Journal</a>
+                    <a href="#" id="nav-about-trigger" class="hover:text-white transition-colors">About</a>
+                </div>
+
+                <div class="flex items-center gap-6 text-white">
+                    <button id="btn-search" class="hover:text-[#e1ff00] transition-colors">
+                        <iconify-icon icon="lucide:search" width="24"></iconify-icon>
+                    </button>
+                    <a href="account.html" id="btn-account" class="hover:text-[#e1ff00] transition-colors hidden sm:block">
+                        <iconify-icon icon="lucide:user" width="24"></iconify-icon>
+                    </a>
+                    <a href="wishlist.html" id="btn-wishlist" class="hover:text-[#e1ff00] transition-colors hidden sm:block relative">
+                        <iconify-icon icon="lucide:heart" width="24"></iconify-icon>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 bg-[#e1ff00] text-black text-[10px] font-bold flex items-center justify-center rounded-full">4</span>
+                    </a>
+                    <button id="btn-cart" class="hover:text-[#e1ff00] transition-colors relative">
+                        <iconify-icon icon="lucide:shopping-cart" width="24"></iconify-icon>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 bg-[#e1ff00] text-black text-[10px] font-bold flex items-center justify-center rounded-full cart-badge" style="display:none">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Dashboard Content -->
+        <main class="flex-1 w-full max-w-[1440px] mx-auto px-6 md:px-12 pt-32 pb-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 relative z-10">
+            
+            <!-- Sidebar -->
+            <aside class="lg:col-span-3 flex flex-col">
+                <!-- Desktop Sticky Sidebar -->
+                <div class="hidden lg:flex flex-col gap-8 sticky top-32">
+                    <!-- User Snippet -->
+                    <div class="flex items-center gap-4 p-4 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
+                        <div class="relative w-12 h-12 rounded-full overflow-hidden border border-white/20 flex items-center justify-center bg-[#e1ff00]">
+                            <img id="user-avatar" src="" alt="User Avatar" class="w-full h-full object-cover" style="display:none;">
+                            <span id="avatar-initials" class="text-black font-extrabold text-sm" style="font-family:'Cabinet Grotesk',sans-serif;"></span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight" id="display-name">Loading…</h3>
+                            <div class="flex items-center gap-1 mt-1">
+                                <span class="w-2 h-2 rounded-full bg-[#e1ff00]"></span>
+                                <span class="text-xs text-zinc-400 font-medium uppercase tracking-wider">Pro Member</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Menu -->
+                    <nav class="flex flex-col gap-2">
+                        <a href="#profile" id="nav-profile" class="flex items-center gap-3 px-4 py-3 bg-[#e1ff00] text-black rounded-xl font-bold transition-all">
+                            <iconify-icon icon="lucide:user" width="20"></iconify-icon>
+                            Personal Info
+                        </a>
+                        <a href="#orders" id="nav-orders" class="flex items-center gap-3 px-4 py-3 text-zinc-400 hover:text-white hover:bg-white/5 rounded-xl font-medium transition-all">
+                            <iconify-icon icon="lucide:package" width="20"></iconify-icon>
+                            Order History
+                        </a>
+                        <a href="wishlist.html" id="nav-wishlist-sidebar" class="flex items-center gap-3 px-4 py-3 text-zinc-400 hover:text-white hover:bg-white/5 rounded-xl font-medium transition-all">
+                            <iconify-icon icon="lucide:heart" width="20"></iconify-icon>
+                            Wishlist
+                        </a>
+                        <a href="#settings" id="nav-settings" class="flex items-center gap-3 px-4 py-3 text-zinc-400 hover:text-white hover:bg-white/5 rounded-xl font-medium transition-all">
+                            <iconify-icon icon="lucide:settings" width="20"></iconify-icon>
+                            Preferences
+                        </a>
+                    </nav>
+
+                    <div class="mt-auto pt-8 border-t border-white/10">
+                        <button id="btn-logout-desktop" class="flex items-center gap-3 px-4 py-3 text-red-400 hover:text-red-300 hover:bg-red-400/10 rounded-xl font-medium transition-all w-full text-left">
+                            <iconify-icon icon="lucide:log-out" width="20"></iconify-icon>
+                            Log Out
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Horizontal Tabs -->
+                <div class="lg:hidden flex overflow-x-auto gap-3 pb-4 snap-x hide-scrollbar">
+                    <a href="#profile" class="flex items-center gap-2 whitespace-nowrap px-5 py-2.5 bg-[#e1ff00] text-black rounded-full font-bold snap-start border border-[#e1ff00]">
+                        <iconify-icon icon="lucide:user" width="18"></iconify-icon> Profile
+                    </a>
+                    <a href="#orders" class="flex items-center gap-2 whitespace-nowrap px-5 py-2.5 bg-white/5 text-zinc-300 hover:text-white rounded-full font-medium snap-start border border-white/10">
+                        <iconify-icon icon="lucide:package" width="18"></iconify-icon> Orders
+                    </a>
+                    <a href="wishlist.html" class="flex items-center gap-2 whitespace-nowrap px-5 py-2.5 bg-white/5 text-zinc-300 hover:text-white rounded-full font-medium snap-start border border-white/10">
+                        <iconify-icon icon="lucide:heart" width="18"></iconify-icon> Wishlist
+                    </a>
+                    <a href="#settings" class="flex items-center gap-2 whitespace-nowrap px-5 py-2.5 bg-white/5 text-zinc-300 hover:text-white rounded-full font-medium snap-start border border-white/10">
+                        <iconify-icon icon="lucide:settings" width="18"></iconify-icon> Settings
+                    </a>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <div class="lg:col-span-9 flex flex-col gap-10">
+                
+                <!-- Page Header -->
+                <div>
+                    <h1 class="display-font text-4xl md:text-5xl font-extrabold tracking-tight mb-2">ACCOUNT <span class="text-zinc-500">SETTINGS</span></h1>
+                    <p class="text-zinc-400">Manage your personal details, security, and preferences.</p>
+                </div>
+
+                <!-- Section: Personal Information -->
+                <section class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 md:p-8 relative overflow-hidden">
+                    <!-- Decorative element -->
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-[#e1ff00]/5 rounded-full blur-[80px] pointer-events-none"></div>
+                    
+                    <div class="flex justify-between items-center mb-8 relative z-10">
+                        <h2 class="display-font text-2xl font-bold flex items-center gap-2">
+                            <iconify-icon icon="lucide:contact" class="text-[#e1ff00]"></iconify-icon>
+                            Personal Info
+                        </h2>
+                        <button id="btn-edit-profile" class="text-sm text-zinc-400 hover:text-white flex items-center gap-1 transition-colors">
+                            <iconify-icon icon="lucide:edit-2" width="16"></iconify-icon> Edit
+                        </button>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row gap-8 items-start relative z-10">
+                        <!-- Avatar Upload -->
+                        <div class="flex flex-col items-center gap-4">
+                            <div class="relative group cursor-pointer">
+                                <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-white/20 flex items-center justify-center bg-[#e1ff00]">
+                                    <img id="user-avatar-lg" src="" alt="User Avatar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" style="display:none;">
+                                    <span id="avatar-initials-lg" class="text-black font-extrabold text-2xl" style="font-family:'Cabinet Grotesk',sans-serif;"></span>
+                                </div>
+                                <div class="absolute inset-0 bg-black/50 rounded-full opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300">
+                                    <iconify-icon icon="lucide:camera" class="text-white" width="24"></iconify-icon>
+                                </div>
+                            </div>
+                            <span class="text-xs text-zinc-500 font-medium uppercase tracking-widest">Update Photo</span>
+                        </div>
+
+                        <!-- Form Fields -->
+                        <form class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                            <div class="space-y-2">
+                                <label class="text-sm text-zinc-400 font-medium pl-1">First Name</label>
+                                <input id="field-first" type="text" placeholder="First name" class="w-full bg-black border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#e1ff00] focus:ring-1 focus:ring-[#e1ff00]/50 transition-all placeholder:text-zinc-600">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm text-zinc-400 font-medium pl-1">Last Name</label>
+                                <input id="field-last" type="text" placeholder="Last name" class="w-full bg-black border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#e1ff00] focus:ring-1 focus:ring-[#e1ff00]/50 transition-all placeholder:text-zinc-600">
+                            </div>
+                            <div class="space-y-2 md:col-span-2">
+                                <label class="text-sm text-zinc-400 font-medium pl-1">Email Address</label>
+                                <div class="relative">
+                                    <input id="field-email" type="email" placeholder="email@example.com" readonly class="w-full bg-black border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#e1ff00] focus:ring-1 focus:ring-[#e1ff00]/50 transition-all placeholder:text-zinc-600 pr-24 cursor-not-allowed opacity-70">
+                                    <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs bg-[#e1ff00]/20 text-[#e1ff00] px-2 py-1 rounded-md font-bold">Verified</span>
+                                </div>
+                            </div>
+                            <div class="space-y-2 md:col-span-2">
+                                <label class="text-sm text-zinc-400 font-medium pl-1">Phone Number</label>
+                                <input id="field-phone" type="tel" placeholder="+1 (555) 000-0000" class="w-full bg-black border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-[#e1ff00] focus:ring-1 focus:ring-[#e1ff00]/50 transition-all placeholder:text-zinc-600">
+                            </div>
+                            <div class="md:col-span-2 flex justify-end mt-2">
+                                <button type="button" id="btn-save-profile" class="px-8 py-3.5 bg-[#e1ff00] text-black font-bold rounded-full hover:bg-white hover:scale-105 transition-all">
+                                    Save Changes
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 2-Column Grid for Addresses & Payments -->
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+                    
+                    <!-- Saved Addresses -->
+                    <section class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 md:p-8 flex flex-col">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="display-font text-2xl font-bold flex items-center gap-2">
+                                <iconify-icon icon="lucide:map-pin" class="text-[#e1ff00]"></iconify-icon>
+                                Addresses
+                            </h2>
+                        </div>
+                        
+                        <div class="flex flex-col gap-4 flex-1">
+                            <!-- Default Address Card -->
+                            <div class="p-5 bg-black border border-white/10 rounded-2xl relative group">
+                                <span class="absolute top-5 right-5 text-xs bg-white/10 text-white px-2 py-1 rounded-md font-bold">Default</span>
+                                <h4 class="font-bold mb-1">Home</h4>
+                                <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                                    1428 Elm Street, Apt 4B<br>
+                                    San Francisco, CA 94103<br>
+                                    United States
+                                </p>
+                                <div class="flex gap-3">
+                                    <button class="text-sm text-white hover:text-[#e1ff00] font-medium transition-colors">Edit</button>
+                                    <span class="text-zinc-700">|</span>
+                                    <button class="text-sm text-zinc-500 hover:text-red-400 font-medium transition-colors">Remove</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Add New Address Button -->
+                            <button id="btn-add-address" class="p-5 bg-transparent border-2 border-dashed border-white/10 hover:border-white/30 hover:bg-white/5 rounded-2xl flex flex-col items-center justify-center gap-2 text-zinc-400 hover:text-white transition-all min-h-[140px]">
+                                <iconify-icon icon="lucide:plus" width="24"></iconify-icon>
+                                <span class="font-medium">Add New Address</span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Payment Methods -->
+                    <section class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 md:p-8 flex flex-col">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="display-font text-2xl font-bold flex items-center gap-2">
+                                <iconify-icon icon="lucide:credit-card" class="text-[#e1ff00]"></iconify-icon>
+                                Payments
+                            </h2>
+                        </div>
+                        
+                        <div class="flex flex-col gap-4 flex-1">
+                            <!-- Saved Card -->
+                            <div class="p-5 bg-gradient-to-br from-zinc-900 to-black border border-white/10 rounded-2xl relative overflow-hidden">
+                                <!-- decorative rings -->
+                                <div class="absolute -right-8 -bottom-8 w-32 h-32 border border-white/5 rounded-full"></div>
+                                <div class="absolute -right-4 -bottom-4 w-24 h-24 border border-white/5 rounded-full"></div>
+                                
+                                <div class="flex justify-between items-start mb-6 relative z-10">
+                                    <iconify-icon icon="logos:mastercard" width="40"></iconify-icon>
+                                    <span class="text-xs bg-white/10 text-white px-2 py-1 rounded-md font-bold">Default</span>
+                                </div>
+                                <div class="relative z-10">
+                                    <p class="font-mono tracking-widest text-lg mb-1">•••• •••• •••• 4242</p>
+                                    <div class="flex justify-between items-end">
+                                        <p class="text-xs text-zinc-400 uppercase tracking-widest">Expires 12/25</p>
+                                        <button class="text-sm text-zinc-500 hover:text-red-400 font-medium transition-colors">Remove</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Add New Card Button -->
+                            <button id="btn-add-card" class="p-5 bg-transparent border-2 border-dashed border-white/10 hover:border-white/30 hover:bg-white/5 rounded-2xl flex flex-col items-center justify-center gap-2 text-zinc-400 hover:text-white transition-all min-h-[140px]">
+                                <iconify-icon icon="lucide:plus" width="24"></iconify-icon>
+                                <span class="font-medium">Add Payment Method</span>
+                            </button>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Security & Preferences -->
+                <section class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-6 md:p-8">
+                    <h2 class="display-font text-2xl font-bold flex items-center gap-2 mb-8">
+                        <iconify-icon icon="lucide:shield-check" class="text-[#e1ff00]"></iconify-icon>
+                        Security & Preferences
+                    </h2>
+
+                    <div class="flex flex-col gap-6">
+                        <!-- Password -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 bg-black border border-white/10 rounded-2xl">
+                            <div>
+                                <h4 class="font-bold mb-1">Account Password</h4>
+                                <p class="text-sm text-zinc-400">Last changed 3 months ago</p>
+                            </div>
+                            <button id="btn-change-password" class="px-6 py-2.5 bg-transparent border border-white/20 text-white font-medium rounded-full hover:bg-white hover:text-black transition-all">
+                                Update Password
+                            </button>
+                        </div>
+
+                        <!-- 2FA Toggle -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 bg-black border border-white/10 rounded-2xl">
+                            <div>
+                                <h4 class="font-bold mb-1">Two-Factor Authentication</h4>
+                                <p class="text-sm text-zinc-400">Add an extra layer of security to your account.</p>
+                            </div>
+                            <!-- Custom Toggle -->
+                            <label class="flex items-center cursor-pointer">
+                                <div class="relative">
+                                    <input type="checkbox" class="sr-only toggle-checkbox" checked>
+                                    <div class="block bg-zinc-800 w-14 h-8 rounded-full border border-white/10 transition-colors toggle-label relative">
+                                        <div class="absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition-transform transform translate-x-6"></div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Email Notifications Toggle -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 bg-black border border-white/10 rounded-2xl">
+                            <div>
+                                <h4 class="font-bold mb-1">Email Notifications</h4>
+                                <p class="text-sm text-zinc-400">Receive updates about exclusive drops and offers.</p>
+                            </div>
+                            <label class="flex items-center cursor-pointer">
+                                <div class="relative">
+                                    <input type="checkbox" class="sr-only toggle-checkbox">
+                                    <div class="block bg-zinc-800 w-14 h-8 rounded-full border border-white/10 transition-colors toggle-label relative">
+                                        <div class="absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition-transform"></div>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Mobile Logout (Visible only on mobile inside settings area) -->
+                        <div class="lg:hidden mt-4">
+                             <button id="btn-logout-mobile" class="w-full flex items-center justify-center gap-2 px-6 py-4 border border-red-500/30 text-red-400 rounded-2xl font-bold hover:bg-red-500/10 transition-colors">
+                                <iconify-icon icon="lucide:log-out" width="20"></iconify-icon>
+                                Log Out of Account
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Footer / Contact -->
+        <footer class="bg-zinc-950 text-white pt-24 pb-8 border-t border-white/10">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 mb-20">
+                    <!-- Brand -->
+                    <div class="lg:col-span-1">
+                        <a href="index.html" class="display-font text-4xl font-extrabold tracking-tighter mb-6 block">
+                            SANTA<span class="text-[#e1ff00]">.</span>
+                        </a>
+                        <p class="text-zinc-400 text-sm leading-relaxed max-w-xs">
+                            Curating the future of lifestyle tech and aesthetics. Designed for the bold, engineered for tomorrow.
+                        </p>
+                    </div>
+
+                    <!-- Links Group 1 -->
+                    <div>
+                        <h5 class="font-bold mb-6 tracking-wide">SHOP</h5>
+                        <ul class="space-y-4 text-zinc-400 text-sm">
+                            <li><a href="#" class="hover:text-white transition-colors">New Arrivals</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Tech & Audio</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Apparel</a></li>
+                            <li><a href="#" class="hover:text-[var(--accent)] transition-colors">Archive Sale</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Links Group 2 -->
+                    <div>
+                        <h5 class="font-bold mb-6 tracking-wide">SUPPORT</h5>
+                        <ul class="space-y-4 text-zinc-400 text-sm">
+                            <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Shipping & Returns</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Track Order</a></li>
+                            <li><a href="contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div>
+                        <h5 class="font-bold mb-6 tracking-wide">STAY IN THE LOOP</h5>
+                        <p class="text-zinc-400 text-sm mb-4">Join our newsletter for exclusive drops and 3D previews.</p>
+                        <form class="flex items-center gap-2">
+                            <input type="email" placeholder="Enter your email" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-white transition-colors" required>
+                            <button type="submit" class="bg-white text-black px-4 py-3 rounded-lg hover:bg-zinc-200 transition-colors">
+                                <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+                            </button>
+                        </form>
+                        <div class="flex gap-4 mt-8">
+                            <a href="#" class="text-zinc-500 hover:text-white transition-colors"><iconify-icon icon="mdi:instagram" width="24"></iconify-icon></a>
+                            <a href="#" class="text-zinc-500 hover:text-white transition-colors"><iconify-icon icon="mdi:twitter" width="24"></iconify-icon></a>
+                            <a href="#" class="text-zinc-500 hover:text-white transition-colors"><iconify-icon icon="mdi:tiktok" width="24"></iconify-icon></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-zinc-800 text-xs text-zinc-500">
+                    <p>&copy; 2026 SANTA Store. All rights reserved.</p>
+                    <div class="flex gap-6 mt-4 md:mt-0">
+                        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer__header">
+            <h3 style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700;">Your Cart</h3>
+            <button class="cart-drawer__close" id="cart-drawer-close"><iconify-icon icon="lucide:x"></iconify-icon></button>
+        </div>
+        <div class="cart-drawer__items" id="cart-items">
+        </div>
+        <div class="cart-drawer__footer" id="cart-footer" style="display:none;">
+            <div class="cart-total">
+                <span style="color: #a1a1aa;">Total</span>
+                <span id="cart-total-price" style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700;">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn--accent" style="width:100%; text-align:center; display:block; padding: 1rem; border-radius: 9999px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none;">Checkout</a>
+        </div>
+    </div>
+
+    <!-- Chat FAB -->
+    <button class="chat-fab" id="chat-fab" style="background: var(--accent); color: #fff;">
+        <iconify-icon icon="lucide:message-square"></iconify-icon>
+    </button>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-window__header">
+            <div class="chat-window__title">
+                <div class="chat-window__avatar" style="background: var(--accent); color: #fff;">S</div>
+                <div>
+                    <div class="chat-window__name">AI Concierge</div>
+                    <div class="chat-window__status">Online</div>
+                </div>
+            </div>
+            <button class="chat-close" id="chat-close"><iconify-icon icon="lucide:x"></iconify-icon></button>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Ask about materials, sizing...">
+            <button class="chat-send" id="chat-send" style="background: var(--accent); color: #fff;"><iconify-icon icon="lucide:send"></iconify-icon></button>
+        </div>
+    </div>
+
+    <!-- About Drawer -->
+    <div class="about-drawer" id="about-drawer">
+        <div class="about-drawer__header">
+            <h3>Future Aesthetic</h3>
+            <button class="about-drawer__close" id="about-drawer-close">
+                <iconify-icon icon="lucide:x"></iconify-icon>
+            </button>
+        </div>
+        <div class="about-drawer__content">
+            <h4 class="text-2xl font-display font-bold mb-4">The Boundary Erased</h4>
+            <p class="text-zinc-400 mb-6 text-sm leading-relaxed">
+                SANTA. was born from a singular vision: to erase the boundary between high fashion and everyday technology. We don't just sell products; we curate artifacts for the modern era.
+            </p>
+            <p class="text-zinc-400 mb-6 text-sm leading-relaxed">
+                Our "Future Aesthetic" philosophy dictates that utility should never compromise beauty, and beauty must always serve a purpose. Welcome to the new standard.
+            </p>
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop" class="rounded-xl w-full object-cover aspect-video mt-8 mb-6" alt="Future Aesthetic">
+            <a href="about.html" class="btn btn--outline" style="width: 100%; justify-content: center;">Read Full Story</a>
+        </div>
+    </div>
+
+    <!-- Connect JS -->
+    <script src="js/auth.js"></script>
+    <script src="js/script.js"></script>
+
+    <!-- Change Password Modal -->
+    <div id="pw-modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9999;backdrop-filter:blur(8px);" onclick="closePwModal(event)"></div>
+    <div id="pw-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:10000;width:100%;max-width:440px;padding:1rem;">
+      <div style="background:#0f0f11;border:1px solid rgba(255,255,255,0.12);border-radius:1.5rem;padding:2rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+          <h3 style="font-family:'Cabinet Grotesk',sans-serif;font-size:1.25rem;font-weight:800;">Change Password</h3>
+          <button onclick="document.getElementById('pw-modal').style.display='none';document.getElementById('pw-modal-overlay').style.display='none';" style="color:#71717a;background:none;border:none;cursor:pointer;">
+            <iconify-icon icon="lucide:x" width="20"></iconify-icon>
+          </button>
+        </div>
+        <div id="pw-modal-error" style="display:none;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25);color:#f87171;padding:.65rem 1rem;border-radius:.65rem;font-size:.85rem;margin-bottom:1rem;"></div>
+        <div id="pw-modal-success" style="display:none;background:rgba(225,255,0,0.1);border:1px solid rgba(225,255,0,0.25);color:#e1ff00;padding:.65rem 1rem;border-radius:.65rem;font-size:.85rem;margin-bottom:1rem;">Password updated successfully!</div>
+        <form id="form-change-pw" style="display:flex;flex-direction:column;gap:1rem;">
+          <div>
+            <label style="display:block;font-size:.78rem;font-weight:600;color:#a1a1aa;margin-bottom:.4rem;letter-spacing:.05em;text-transform:uppercase;">Current Password</label>
+            <input id="pw-current" type="password" placeholder="••••••••" style="width:100%;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.1);border-radius:.75rem;padding:.8rem 1rem;color:#fff;font-size:.9rem;outline:none;font-family:'Satoshi',sans-serif;">
+          </div>
+          <div>
+            <label style="display:block;font-size:.78rem;font-weight:600;color:#a1a1aa;margin-bottom:.4rem;letter-spacing:.05em;text-transform:uppercase;">New Password</label>
+            <input id="pw-new" type="password" placeholder="Min. 8 characters" style="width:100%;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.1);border-radius:.75rem;padding:.8rem 1rem;color:#fff;font-size:.9rem;outline:none;font-family:'Satoshi',sans-serif;">
+          </div>
+          <div>
+            <label style="display:block;font-size:.78rem;font-weight:600;color:#a1a1aa;margin-bottom:.4rem;letter-spacing:.05em;text-transform:uppercase;">Confirm New Password</label>
+            <input id="pw-confirm" type="password" placeholder="Repeat new password" style="width:100%;background:rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.1);border-radius:.75rem;padding:.8rem 1rem;color:#fff;font-size:.9rem;outline:none;font-family:'Satoshi',sans-serif;">
+          </div>
+          <button type="submit" id="btn-save-pw" style="padding:.9rem;background:#e1ff00;color:#000;border:none;border-radius:9999px;font-weight:800;font-size:.9rem;font-family:'Cabinet Grotesk',sans-serif;cursor:pointer;margin-top:.5rem;">Update Password</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+    // ── Auth gate ──────────────────────────────────────────────────────────
+    requireAuth();
+
+    // ── Populate page with live user data ──────────────────────────────────
+    (async () => {
+      const user = await fetchMe();
+      if (!user) return;
+      populateAccountPage(user);
+    })();
+
+    // ── Save profile ───────────────────────────────────────────────────────
+    document.getElementById('btn-save-profile')?.addEventListener('click', async () => {
+      const btn = document.getElementById('btn-save-profile');
+      const orig = btn.textContent;
+      btn.textContent = 'Saving…'; btn.disabled = true;
+      const res = await saveProfile({
+        first_name: document.getElementById('field-first')?.value || '',
+        last_name:  document.getElementById('field-last')?.value  || '',
+        phone:      document.getElementById('field-phone')?.value  || '',
+      });
+      btn.disabled = false;
+      if (res && res.ok) {
+        const user = await res.json();
+        localStorage.setItem('santa_user', JSON.stringify(user));
+        populateAccountPage(user);
+        btn.textContent = '✓ Saved!';
+        setTimeout(() => { btn.textContent = orig; }, 2000);
+        showToast('Profile updated successfully');
+      } else {
+        btn.textContent = orig;
+        showToast('Failed to save — please try again');
+      }
+    });
+
+    // ── Change password modal ──────────────────────────────────────────────
+    function closePwModal(e) {
+      if (e.target === document.getElementById('pw-modal-overlay')) {
+        document.getElementById('pw-modal').style.display = 'none';
+        document.getElementById('pw-modal-overlay').style.display = 'none';
+      }
+    }
+    document.getElementById('btn-change-password')?.addEventListener('click', () => {
+      document.getElementById('pw-modal-error').style.display = 'none';
+      document.getElementById('pw-modal-success').style.display = 'none';
+      document.getElementById('pw-modal').style.display = 'block';
+      document.getElementById('pw-modal-overlay').style.display = 'block';
+    });
+    document.getElementById('form-change-pw')?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const errEl  = document.getElementById('pw-modal-error');
+      const succEl = document.getElementById('pw-modal-success');
+      errEl.style.display  = 'none';
+      succEl.style.display = 'none';
+      const cur  = document.getElementById('pw-current').value;
+      const nw   = document.getElementById('pw-new').value;
+      const conf = document.getElementById('pw-confirm').value;
+      if (!cur || !nw) { errEl.textContent = 'All fields are required.'; errEl.style.display = 'block'; return; }
+      if (nw.length < 8) { errEl.textContent = 'New password must be at least 8 characters.'; errEl.style.display = 'block'; return; }
+      if (nw !== conf)  { errEl.textContent = 'New passwords do not match.'; errEl.style.display = 'block'; return; }
+      const btn = document.getElementById('btn-save-pw');
+      btn.textContent = 'Saving…'; btn.disabled = true;
+      const res = await changePassword(cur, nw);
+      btn.textContent = 'Update Password'; btn.disabled = false;
+      if (res && res.ok) {
+        document.getElementById('pw-current').value = '';
+        document.getElementById('pw-new').value = '';
+        document.getElementById('pw-confirm').value = '';
+        succEl.style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('pw-modal').style.display = 'none';
+          document.getElementById('pw-modal-overlay').style.display = 'none';
+        }, 1800);
+      } else {
+        const data = res ? await res.json().catch(() => ({})) : {};
+        errEl.textContent = data.detail || 'Failed to update password.';
+        errEl.style.display = 'block';
+      }
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Node (not needed in container)
+node_modules/
+npm-debug.log*
+
+# Build artifacts
+dist/
+build/
+.next/
+
+# Local DB (never commit or include in image)
+*.db
+*.sqlite
+*.sqlite3
+
+# Dev / editor files
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# TypeScript / Next.js source (not needed for the Python backend image)
+components/
+tsconfig.json
+package.json
+package-lock.json
+
+# Docker files themselves
+docker/
+start.bat

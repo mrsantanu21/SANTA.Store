@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | SANTA.</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-border" id="cursor-border"></div>
+
+    <nav class="nav">
+        <div class="nav__inner">
+            <a href="index.html" class="nav__logo">SANTA<span>.</span></a>
+            <div class="nav__links">
+                <a href="index.html">Shop</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav__actions">
+                <a href="index.html" style="font-size: 0.9rem; font-weight: 600;">Return to Shop</a>
+            </div>
+        </div>
+    </nav>
+
+    <div style="padding: calc(var(--nav-h) + 4rem) 0 6rem;">
+        <div class="container" style="max-width: 1000px;">
+            <h1 class="section-heading fade-in" style="margin-bottom: 3rem;">SECURE CHECKOUT</h1>
+            
+            <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: start;">
+                <!-- Form Area -->
+                <div class="fade-in" style="animation-delay: 0.1s;">
+                    <div class="glass-card" style="padding: 2.5rem; margin-bottom: 2rem;">
+                        <h3 style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem;">Contact Information</h3>
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="checkout-email" class="form-input" required placeholder="For receipt delivery">
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card" style="padding: 2.5rem;">
+                        <h3 style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem;">Payment Simulation</h3>
+                        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                            This is a simulated checkout. Click the button below to process your dummy order.
+                        </p>
+                        <button id="btn-pay" class="btn btn--accent" style="width: 100%; justify-content: center; padding: 1.25rem;">
+                            Process Payment
+                        </button>
+                        <div id="payment-status" style="margin-top: 1rem; text-align: center; font-weight: 600;"></div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="glass-card fade-in" style="padding: 2.5rem; animation-delay: 0.2s;">
+                    <h3 style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem;">Order Summary</h3>
+                    
+                    <div id="checkout-items" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 2rem;">
+                        <!-- Items rendered via JS -->
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); margin-bottom: 0.5rem;">
+                        <span>Subtotal</span>
+                        <span id="checkout-subtotal">$0.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem;">
+                        <span>Shipping</span>
+                        <span>Complimentary</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700; font-family: 'Cabinet Grotesk', sans-serif;">
+                        <span>Total</span>
+                        <span id="checkout-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div id="success-overlay" style="position: fixed; inset: 0; background: var(--bg); z-index: 1000; display: none; align-items: center; justify-content: center; text-align: center;">
+        <div class="fade-in visible">
+            <iconify-icon icon="lucide:check-circle" style="font-size: 4rem; color: var(--accent); margin-bottom: 1.5rem;"></iconify-icon>
+            <h1 class="section-heading" style="margin-bottom: 1rem;">ORDER CONFIRMED</h1>
+            <p id="success-msg" style="color: var(--muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto 2rem; line-height: 1.6;"></p>
+            <button onclick="clearCartAndHome()" class="btn btn--accent">Return to Shop</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = getCart();
+            const items = Object.values(cart);
+            const container = document.getElementById('checkout-items');
+            
+            if (items.length === 0) {
+                container.innerHTML = '<p style="color: var(--muted);">Your cart is empty.</p>';
+                document.getElementById('btn-pay').disabled = true;
+                return;
+            }
+
+            container.innerHTML = items.map(item => `
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <img src="${item.image_url}" alt="${item.name}" style="width: 60px; height: 60px; border-radius: 0.5rem; object-fit: cover;">
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; font-size: 0.9rem;">${item.name}</div>
+                        <div style="color: var(--muted); font-size: 0.8rem;">Qty: ${item.quantity}</div>
+                    </div>
+                    <div style="font-weight: 700; font-family: 'Cabinet Grotesk', sans-serif;">$${(item.price * item.quantity).toFixed(2)}</div>
+                </div>
+            `).join('');
+
+            const total = getCartTotal();
+            document.getElementById('checkout-subtotal').textContent = `$${total.toFixed(2)}`;
+            document.getElementById('checkout-total').textContent = `$${total.toFixed(2)}`;
+        });
+
+        document.getElementById('btn-pay').addEventListener('click', async () => {
+            const email = document.getElementById('checkout-email').value;
+            if (!email) {
+                alert('Please provide an email address.');
+                return;
+            }
+
+            const btn = document.getElementById('btn-pay');
+            const status = document.getElementById('payment-status');
+            
+            btn.innerHTML = '<iconify-icon icon="lucide:loader-2" class="animate-spin" style="margin-right: 0.5rem;"></iconify-icon> Processing...';
+            btn.disabled = true;
+
+            const cart = getCart();
+            const payload = {
+                cart: Object.values(cart).map(item => ({
+                    product_id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: item.quantity,
+                    image_url: item.image_url
+                })),
+                total: getCartTotal(),
+                email: email
+            };
+
+            try {
+                const res = await fetch('http://localhost:8000/process-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                
+                if (data.status === 'success') {
+                    document.getElementById('success-msg').textContent = data.message;
+                    document.getElementById('success-overlay').style.display = 'flex';
+                }
+            } catch (err) {
+                status.textContent = 'Payment simulation failed. Ensure backend is running.';
+                status.style.color = '#ef4444';
+                btn.textContent = 'Process Payment';
+                btn.disabled = false;
+            }
+        });
+
+        function clearCartAndHome() {
+            localStorage.removeItem('santa_cart');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About SANTA.</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-border" id="cursor-border"></div>
+
+    <nav class="nav">
+        <div class="nav__inner">
+            <a href="index.html" class="nav__logo">SANTA<span>.</span></a>
+            <div class="nav__links">
+                <a href="index.html">Shop</a>
+                <a href="about.html" style="color:#fff">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav__actions">
+                <button id="btn-cart">
+                    <iconify-icon icon="lucide:shopping-cart"></iconify-icon>
+                    <span class="cart-badge" style="display:none">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-hero">
+        <div class="page-hero__bg" style="background-image: url('https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=2000&auto=format&fit=crop');"></div>
+        <div class="page-hero__overlay"></div>
+        <div class="container page-hero__content">
+            <h1 class="page-hero__title fade-in">
+                BEYOND<br>
+                <span class="text-accent">UTILITY</span>
+            </h1>
+            <p class="page-hero__subtitle fade-in" style="animation-delay: 0.1s">
+                SANTA. was born from a singular vision: to erase the boundary between high fashion and everyday technology. 
+                We craft artifacts for the modern era.
+            </p>
+        </div>
+    </header>
+
+    <section style="padding: 6rem 0; background: var(--bg);">
+        <div class="container">
+            <div style="max-width: 800px; margin: 0 auto; text-align: center;" class="fade-in">
+                <h2 class="section-heading" style="margin-bottom: 2rem;">THE MANIFESTO</h2>
+                <p style="font-size: 1.25rem; line-height: 1.8; color: var(--muted);">
+                    We believe that the objects we carry shape the way we move through the world. 
+                    A device should not merely perform a function; it should elevate the ritual of its use. 
+                    By sourcing uncompromising materials—aerospace-grade titanium, Italian gabardine, 
+                    and mineral glass—we ensure that every piece in our collection is an investment in your personal legacy.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat & Drawer omitted here for brevity but sharing script.js -->
+    <!-- Cart Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer__header">
+            <h3>Your Cart</h3>
+            <button class="cart-drawer__close" id="cart-drawer-close"><iconify-icon icon="lucide:x"></iconify-icon></button>
+        </div>
+        <div class="cart-drawer__items" id="cart-items"></div>
+        <div class="cart-drawer__footer" id="cart-footer" style="display:none;">
+            <div class="cart-total"><span>Total</span><span id="cart-total-price">$0.00</span></div>
+            <a href="checkout.html" class="btn btn--accent" style="width:100%; text-align:center; display:block;">Checkout</a>
+        </div>
+    </div>
+
+    <!-- Chat FAB -->
+    <button class="chat-fab" id="chat-fab"><iconify-icon icon="lucide:message-square"></iconify-icon></button>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-window__header">
+            <div class="chat-window__title">
+                <div class="chat-window__avatar">S</div>
+                <div><div class="chat-window__name">AI Concierge</div><div class="chat-window__status">Online</div></div>
+            </div>
+            <button class="chat-close" id="chat-close"><iconify-icon icon="lucide:x"></iconify-icon></button>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Ask about materials, sizing...">
+            <button class="chat-send" id="chat-send"><iconify-icon icon="lucide:send"></iconify-icon></button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

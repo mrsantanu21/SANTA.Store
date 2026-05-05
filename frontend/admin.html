@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SANTA Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-zinc-950 text-white min-h-screen" style="font-family: 'Satoshi', sans-serif;">
+  <div id="login-screen" class="min-h-screen flex items-center justify-center px-6">
+    <div class="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl p-8">
+      <h1 class="text-4xl font-extrabold tracking-tight mb-2" style="font-family: 'Cabinet Grotesk', sans-serif;">SANTA<span class="text-[#e1ff00]">.</span> Admin</h1>
+      <p class="text-zinc-400 mb-8">Owner access only.</p>
+      <form id="login-form" class="space-y-4">
+        <input id="login-email" type="email" placeholder="Email" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:outline-none focus:border-[#e1ff00]" required>
+        <input id="login-password" type="password" placeholder="Password" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 focus:outline-none focus:border-[#e1ff00]" required>
+        <button type="submit" class="w-full py-3 rounded-xl font-bold bg-[#e1ff00] text-black hover:bg-white transition-colors">Sign In</button>
+      </form>
+      <p id="login-error" class="text-red-400 text-sm mt-4 hidden"></p>
+    </div>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <header class="border-b border-zinc-800">
+      <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+        <h2 class="text-3xl font-extrabold" style="font-family: 'Cabinet Grotesk', sans-serif;">Dashboard</h2>
+        <button id="logout-btn" class="px-4 py-2 rounded-xl border border-zinc-700 hover:border-[#e1ff00] hover:text-[#e1ff00] transition-colors">Logout</button>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-8">
+      <div class="flex gap-3 mb-8">
+        <button id="tab-products" class="px-4 py-2 rounded-xl bg-[#e1ff00] text-black font-bold">Products</button>
+        <button id="tab-journals" class="px-4 py-2 rounded-xl border border-zinc-700">Journals</button>
+      </div>
+
+      <section id="products-panel" class="space-y-8">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+          <h3 class="text-2xl font-bold mb-4" style="font-family: 'Cabinet Grotesk', sans-serif;">Products Manager</h3>
+          <form id="product-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input id="product-name" type="text" placeholder="Product name" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700" required>
+            <input id="product-price" type="number" step="0.01" min="0" placeholder="Price ($)" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700" required>
+            <select id="product-category" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700" required>
+              <option value="">Select category</option>
+              <option>Footwear</option><option>Wearables</option><option>Audio</option><option>Photography</option>
+              <option>Accessories</option><option>Travel</option><option>Tech</option><option>Apparel</option>
+            </select>
+            <select id="product-badge" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700">
+              <option>None</option><option>Best Seller</option><option>Sold Out</option><option>3D View</option><option>New</option>
+            </select>
+            <input id="product-image" type="file" accept="image/*" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 md:col-span-2">
+            <textarea id="product-description" placeholder="Description" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 md:col-span-2 h-28"></textarea>
+            <div class="md:col-span-2 flex gap-3">
+              <button type="submit" class="px-5 py-3 rounded-xl font-bold bg-[#e1ff00] text-black">Save Product</button>
+              <button type="button" id="product-reset" class="px-5 py-3 rounded-xl border border-zinc-700">Reset</button>
+            </div>
+          </form>
+          <p id="product-msg" class="text-sm mt-3 text-zinc-400"></p>
+        </div>
+
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="text-left text-zinc-400 border-b border-zinc-800"><th class="py-3">Name</th><th>Price</th><th>Category</th><th>Badge</th><th>Actions</th></tr></thead>
+            <tbody id="products-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="journals-panel" class="space-y-8 hidden">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6">
+          <h3 class="text-2xl font-bold mb-4" style="font-family: 'Cabinet Grotesk', sans-serif;">Journals Manager</h3>
+          <form id="journal-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input id="journal-title" type="text" placeholder="Title" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700" required>
+            <input id="journal-category" type="text" placeholder="Category tag" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700" required>
+            <input id="journal-date" type="date" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700" required>
+            <input id="journal-image" type="file" accept="image/*" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700">
+            <textarea id="journal-content" placeholder="Content" class="px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-700 md:col-span-2 h-36"></textarea>
+            <div class="md:col-span-2 flex gap-3">
+              <button type="submit" class="px-5 py-3 rounded-xl font-bold bg-[#e1ff00] text-black">Save Journal</button>
+              <button type="button" id="journal-reset" class="px-5 py-3 rounded-xl border border-zinc-700">Reset</button>
+            </div>
+          </form>
+          <p id="journal-msg" class="text-sm mt-3 text-zinc-400"></p>
+        </div>
+
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead><tr class="text-left text-zinc-400 border-b border-zinc-800"><th class="py-3">Title</th><th>Category</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="journals-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { auth, db, storage, OWNER_EMAIL, firebaseAuth, firebaseFirestore, firebaseStorage } from './firebase-config.js';
+    const { signInWithEmailAndPassword, onAuthStateChanged, signOut } = firebaseAuth;
+    const { collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, serverTimestamp } = firebaseFirestore;
+    const { ref, uploadBytes, getDownloadURL, deleteObject } = firebaseStorage;
+
+    const loginScreen = document.getElementById('login-screen');
+    const dashboard = document.getElementById('dashboard');
+    const loginError = document.getElementById('login-error');
+    let editingProductId = null;
+    let editingJournalId = null;
+    let productsCache = [];
+    let journalsCache = [];
+
+    function setMsg(id, text, isError = false) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = `text-sm mt-3 ${isError ? 'text-red-400' : 'text-zinc-400'}`;
+    }
+
+    function showDashboard(show) {
+      loginScreen.classList.toggle('hidden', show);
+      dashboard.classList.toggle('hidden', !show);
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.classList.add('hidden');
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      try {
+        const credential = await signInWithEmailAndPassword(auth, email, password);
+        if (credential.user.email !== OWNER_EMAIL) {
+          await signOut(auth);
+          throw new Error('Only owner account is allowed.');
+        }
+      } catch (error) {
+        loginError.textContent = error.message || 'Login failed';
+        loginError.classList.remove('hidden');
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user || user.email !== OWNER_EMAIL) {
+        showDashboard(false);
+        return;
+      }
+      showDashboard(true);
+      bindRealtimeTables();
+      console.log('Owner UID:', user.uid);
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => signOut(auth));
+
+    function bindRealtimeTables() {
+      onSnapshot(collection(db, 'products'), (snapshot) => {
+        productsCache = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+        renderProductsTable();
+      });
+      onSnapshot(collection(db, 'journals'), (snapshot) => {
+        journalsCache = snapshot.docs.map((item) => ({ id: item.id, ...item.data() }));
+        renderJournalsTable();
+      });
+    }
+
+    function renderProductsTable() {
+      const tbody = document.getElementById('products-table');
+      tbody.innerHTML = productsCache.map((p) => `
+        <tr class="border-b border-zinc-800">
+          <td class="py-3">${p.name || '-'}</td><td>$${Number(p.price || 0).toFixed(2)}</td><td>${p.category || '-'}</td><td>${p.badge || 'None'}</td>
+          <td class="py-3 flex gap-2">
+            <button class="edit-product px-3 py-1 rounded-lg border border-zinc-700" data-id="${p.id}">Edit</button>
+            <button class="delete-product px-3 py-1 rounded-lg border border-red-500 text-red-400" data-id="${p.id}">Delete</button>
+          </td>
+        </tr>`).join('');
+      tbody.querySelectorAll('.edit-product').forEach((btn) => btn.addEventListener('click', () => editProduct(btn.dataset.id)));
+      tbody.querySelectorAll('.delete-product').forEach((btn) => btn.addEventListener('click', () => deleteProduct(btn.dataset.id)));
+    }
+
+    function renderJournalsTable() {
+      const tbody = document.getElementById('journals-table');
+      tbody.innerHTML = journalsCache.map((j) => `
+        <tr class="border-b border-zinc-800">
+          <td class="py-3">${j.title || '-'}</td><td>${j.category || '-'}</td><td>${j.date || '-'}</td>
+          <td class="py-3 flex gap-2">
+            <button class="edit-journal px-3 py-1 rounded-lg border border-zinc-700" data-id="${j.id}">Edit</button>
+            <button class="delete-journal px-3 py-1 rounded-lg border border-red-500 text-red-400" data-id="${j.id}">Delete</button>
+          </td>
+        </tr>`).join('');
+      tbody.querySelectorAll('.edit-journal').forEach((btn) => btn.addEventListener('click', () => editJournal(btn.dataset.id)));
+      tbody.querySelectorAll('.delete-journal').forEach((btn) => btn.addEventListener('click', () => deleteJournal(btn.dataset.id)));
+    }
+
+    async function uploadImage(file, folder) {
+      if (!file) return null;
+      const filePath = `${folder}/${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
+      const fileRef = ref(storage, filePath);
+      await uploadBytes(fileRef, file);
+      const url = await getDownloadURL(fileRef);
+      return { url, path: filePath };
+    }
+
+    async function deleteImage(path) {
+      if (!path) return;
+      try { await deleteObject(ref(storage, path)); } catch {}
+    }
+
+    document.getElementById('product-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const imageFile = document.getElementById('product-image').files[0];
+      const payload = {
+        name: document.getElementById('product-name').value.trim(),
+        price: Number(document.getElementById('product-price').value),
+        category: document.getElementById('product-category').value,
+        description: document.getElementById('product-description').value.trim(),
+        badge: document.getElementById('product-badge').value,
+        updatedAt: serverTimestamp()
+      };
+      try {
+        if (editingProductId) {
+          const current = productsCache.find((p) => p.id === editingProductId) || {};
+          if (imageFile) {
+            await deleteImage(current.imagePath);
+            const uploaded = await uploadImage(imageFile, 'products');
+            payload.imageUrl = uploaded.url;
+            payload.imagePath = uploaded.path;
+          }
+          await updateDoc(doc(db, 'products', editingProductId), payload);
+          setMsg('product-msg', 'Product updated.');
+        } else {
+          const uploaded = await uploadImage(imageFile, 'products');
+          await addDoc(collection(db, 'products'), { ...payload, imageUrl: uploaded?.url || '', imagePath: uploaded?.path || '', createdAt: serverTimestamp() });
+          setMsg('product-msg', 'Product added.');
+        }
+        document.getElementById('product-reset').click();
+      } catch (error) {
+        setMsg('product-msg', error.message || 'Failed to save product.', true);
+      }
+    });
+
+    function editProduct(id) {
+      const product = productsCache.find((p) => p.id === id);
+      if (!product) return;
+      editingProductId = id;
+      document.getElementById('product-name').value = product.name || '';
+      document.getElementById('product-price').value = product.price || '';
+      document.getElementById('product-category').value = product.category || '';
+      document.getElementById('product-description').value = product.description || '';
+      document.getElementById('product-badge').value = product.badge || 'None';
+      setMsg('product-msg', 'Editing product...');
+    }
+
+    async function deleteProduct(id) {
+      const product = productsCache.find((p) => p.id === id);
+      if (!product || !confirm('Delete this product?')) return;
+      await deleteDoc(doc(db, 'products', id));
+      await deleteImage(product.imagePath);
+    }
+
+    document.getElementById('product-reset').addEventListener('click', () => {
+      editingProductId = null;
+      document.getElementById('product-form').reset();
+      setMsg('product-msg', '');
+    });
+
+    document.getElementById('journal-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const imageFile = document.getElementById('journal-image').files[0];
+      const payload = {
+        title: document.getElementById('journal-title').value.trim(),
+        category: document.getElementById('journal-category').value.trim(),
+        date: document.getElementById('journal-date').value,
+        content: document.getElementById('journal-content').value.trim(),
+        updatedAt: serverTimestamp()
+      };
+      try {
+        if (editingJournalId) {
+          const current = journalsCache.find((j) => j.id === editingJournalId) || {};
+          if (imageFile) {
+            await deleteImage(current.imagePath);
+            const uploaded = await uploadImage(imageFile, 'journals');
+            payload.coverImageUrl = uploaded.url;
+            payload.imagePath = uploaded.path;
+          }
+          await updateDoc(doc(db, 'journals', editingJournalId), payload);
+          setMsg('journal-msg', 'Journal updated.');
+        } else {
+          const uploaded = await uploadImage(imageFile, 'journals');
+          await addDoc(collection(db, 'journals'), { ...payload, coverImageUrl: uploaded?.url || '', imagePath: uploaded?.path || '', createdAt: serverTimestamp() });
+          setMsg('journal-msg', 'Journal added.');
+        }
+        document.getElementById('journal-reset').click();
+      } catch (error) {
+        setMsg('journal-msg', error.message || 'Failed to save journal.', true);
+      }
+    });
+
+    function editJournal(id) {
+      const journal = journalsCache.find((j) => j.id === id);
+      if (!journal) return;
+      editingJournalId = id;
+      document.getElementById('journal-title').value = journal.title || '';
+      document.getElementById('journal-category').value = journal.category || '';
+      document.getElementById('journal-date').value = journal.date || '';
+      document.getElementById('journal-content').value = journal.content || '';
+      setMsg('journal-msg', 'Editing journal...');
+    }
+
+    async function deleteJournal(id) {
+      const journal = journalsCache.find((j) => j.id === id);
+      if (!journal || !confirm('Delete this journal?')) return;
+      await deleteDoc(doc(db, 'journals', id));
+      await deleteImage(journal.imagePath);
+    }
+
+    document.getElementById('journal-reset').addEventListener('click', () => {
+      editingJournalId = null;
+      document.getElementById('journal-form').reset();
+      setMsg('journal-msg', '');
+    });
+
+    const tabProducts = document.getElementById('tab-products');
+    const tabJournals = document.getElementById('tab-journals');
+    const productsPanel = document.getElementById('products-panel');
+    const journalsPanel = document.getElementById('journals-panel');
+    tabProducts.addEventListener('click', () => {
+      productsPanel.classList.remove('hidden');
+      journalsPanel.classList.add('hidden');
+      tabProducts.className = 'px-4 py-2 rounded-xl bg-[#e1ff00] text-black font-bold';
+      tabJournals.className = 'px-4 py-2 rounded-xl border border-zinc-700';
+    });
+    tabJournals.addEventListener('click', () => {
+      journalsPanel.classList.remove('hidden');
+      productsPanel.classList.add('hidden');
+      tabJournals.className = 'px-4 py-2 rounded-xl bg-[#e1ff00] text-black font-bold';
+      tabProducts.className = 'px-4 py-2 rounded-xl border border-zinc-700';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | SANTA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background-color: #09090b;
+        }
+        
+        /* Hide scrollbar for clean look */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Remove arrows from number input */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-border" id="cursor-border"></div>
+
+    <div class="min-h-screen flex flex-col relative w-full">
+        
+        <!-- Navigation Background for spacing -->
+        <div class="h-24 bg-zinc-950 w-full fixed top-0 z-40 border-b border-white/5"></div>
+        
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 w-full z-50 mix-blend-difference">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-24 flex items-center justify-between">
+                <a href="index.html" id="nav-logo" class="display-font text-3xl font-extrabold tracking-tighter text-white">
+                    SANTA<span class="text-[#e1ff00]">.</span>
+                </a>
+                
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/80">
+                    <a href="index.html" id="nav-shop" class="hover:text-white transition-colors">Shop</a>
+                    <a href="index.html#collections" id="nav-collections" class="hover:text-white transition-colors">Collections</a>
+                    <a href="index.html#journal" id="nav-journal" class="hover:text-white transition-colors">Journal</a>
+                    <a href="#" id="nav-about-trigger" class="hover:text-white transition-colors">About</a>
+                </div>
+
+                <div class="flex items-center gap-6 text-white">
+                    <button id="btn-search" class="hover:text-[#e1ff00] transition-colors">
+                        <iconify-icon icon="lucide:search" width="24"></iconify-icon>
+                    </button>
+                    <a href="account.html" id="btn-account" class="hover:text-[#e1ff00] transition-colors hidden sm:block">
+                        <iconify-icon icon="lucide:user" width="24"></iconify-icon>
+                    </a>
+                    <a href="wishlist.html" id="btn-wishlist" class="hover:text-[#e1ff00] transition-colors hidden sm:block relative">
+                        <iconify-icon icon="lucide:heart" width="24"></iconify-icon>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 bg-[#e1ff00] text-black text-[10px] font-bold flex items-center justify-center rounded-full">4</span>
+                    </a>
+                    <button id="btn-cart" class="hover:text-[#e1ff00] transition-colors relative">
+                        <iconify-icon icon="lucide:shopping-cart" width="24"></iconify-icon>
+                        <span class="absolute -top-1 -right-1 w-4 h-4 bg-[#e1ff00] text-black text-[10px] font-bold flex items-center justify-center rounded-full cart-badge" style="display:none">0</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Cart Area -->
+        <main class="flex-1 bg-white text-zinc-950 mt-24 pt-16 pb-32 rounded-t-[2.5rem] md:rounded-t-[4rem] relative z-20 shadow-[0_-20px_60px_rgba(0,0,0,0.4)]">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+                
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+                    <div>
+                        <h1 class="display-font text-5xl md:text-7xl font-extrabold tracking-tighter uppercase leading-none mb-2">
+                            Your Cart
+                        </h1>
+                        <p class="text-zinc-500 font-medium">4 items in your bag</p>
+                    </div>
+                    <a href="index.html" class="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider hover:text-[var(--accent)] transition-colors pb-1 border-b-2 border-black hover:border-[var(--accent)]">
+                        <iconify-icon icon="lucide:arrow-left"></iconify-icon>
+                        Continue Shopping
+                    </a>
+                </div>
+
+                <!-- Cart Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                    
+                    <!-- Left Column: Items List -->
+                    <div class="lg:col-span-8">
+                        <!-- Desktop Table Header -->
+                        <div class="hidden md:flex justify-between items-center pb-4 border-b-2 border-zinc-900 text-xs font-bold uppercase tracking-widest text-zinc-400">
+                            <div class="w-1/2">Product</div>
+                            <div class="w-1/6 text-center">Price</div>
+                            <div class="w-1/6 text-center">Quantity</div>
+                            <div class="w-1/6 text-right">Total</div>
+                        </div>
+
+                        <!-- Cart Items -->
+                        <div class="flex flex-col">
+                            
+                            <!-- Item 1 -->
+                            <div class="flex flex-col md:flex-row items-start md:items-center py-8 border-b border-zinc-200 gap-6">
+                                <!-- Product Info -->
+                                <div class="w-full md:w-1/2 flex gap-6 items-start">
+                                    <a href="#" class="w-24 md:w-32 aspect-[4/5] bg-zinc-100 rounded-2xl overflow-hidden shrink-0 block relative group">
+                                        <div class="absolute top-2 left-2 px-1.5 py-0.5 bg-white/80 backdrop-blur text-[10px] font-bold rounded shadow-sm flex items-center gap-1 z-10">
+                                            <iconify-icon icon="lucide:box" class="text-blue-500"></iconify-icon> 3D
+                                        </div>
+                                        <img src="https://images.unsplash.com/photo-1606220838315-056192d5e927?q=80&w=800&auto=format&fit=crop" alt="Aero Strides" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                                    </a>
+                                    <div class="flex flex-col pt-1">
+                                        <a href="#" class="display-font font-bold text-xl md:text-2xl hover:text-zinc-500 transition-colors mb-1">Aero Strides</a>
+                                        <p class="text-sm text-zinc-500 mb-1">Color: Phantom Black</p>
+                                        <p class="text-sm text-zinc-500 mb-3">Size: US 10</p>
+                                        <button class="text-xs font-bold text-zinc-400 hover:text-red-500 transition-colors flex items-center gap-1 w-fit">
+                                            <iconify-icon icon="lucide:trash-2"></iconify-icon> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Price, Qty, Total -->
+                                <div class="w-full md:w-1/2 flex items-center justify-between md:justify-end gap-4 md:gap-0">
+                                    <div class="w-1/6 hidden md:block text-center font-display font-bold text-lg">$185.00</div>
+                                    
+                                    <div class="w-1/2 md:w-1/6 flex justify-start md:justify-center">
+                                        <div class="flex items-center border border-zinc-300 rounded-full px-2 py-1">
+                                            <button class="w-8 h-8 flex items-center justify-center text-zinc-500 hover:text-black transition-colors">
+                                                <iconify-icon icon="lucide:minus" width="14"></iconify-icon>
+                                            </button>
+                                            <input type="number" value="1" min="1" class="w-8 text-center font-bold text-sm bg-transparent focus:outline-none pointer-events-none">
+                                            <button class="w-8 h-8 flex items-center justify-center text-zinc-500 hover:text-black transition-colors">
+                                                <iconify-icon icon="lucide:plus" width="14"></iconify-icon>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="w-1/2 md:w-1/6 text-right">
+                                        <p class="text-xs text-zinc-400 md:hidden mb-1 uppercase tracking-wider font-bold">Total</p>
+                                        <p class="font-display font-bold text-xl">$185.00</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 2 -->
+                            <div class="flex flex-col md:flex-row items-start md:items-center py-8 border-b border-zinc-200 gap-6">
+                                <!-- Product Info -->
+                                <div class="w-full md:w-1/2 flex gap-6 items-start">
+                                    <a href="#" class="w-24 md:w-32 aspect-[4/5] bg-zinc-100 rounded-2xl overflow-hidden shrink-0 block relative group">
+                                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800&auto=format&fit=crop" alt="Chronos Mk II" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                                    </a>
+                                    <div class="flex flex-col pt-1">
+                                        <a href="#" class="display-font font-bold text-xl md:text-2xl hover:text-zinc-500 transition-colors mb-1">Chronos Mk II</a>
+                                        <p class="text-sm text-zinc-500 mb-1">Color: Matte Silver</p>
+                                        <p class="text-sm text-zinc-500 mb-3">Material: Titanium</p>
+                                        <button class="text-xs font-bold text-zinc-400 hover:text-red-500 transition-colors flex items-center gap-1 w-fit">
+                                            <iconify-icon icon="lucide:trash-2"></iconify-icon> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Price, Qty, Total -->
+                                <div class="w-full md:w-1/2 flex items-center justify-between md:justify-end gap-4 md:gap-0">
+                                    <div class="w-1/6 hidden md:block text-center font-display font-bold text-lg">$320.00</div>
+                                    
+                                    <div class="w-1/2 md:w-1/6 flex justify-start md:justify-center">
+                                        <div class="flex items-center border border-zinc-300 rounded-full px-2 py-1">
+                                            <button class="w-8 h-8 flex items-center justify-center text-zinc-500 hover:text-black transition-colors">
+                                                <iconify-icon icon="lucide:minus" width="14"></iconify-icon>
+                                            </button>
+                                            <input type="number" value="2" min="1" class="w-8 text-center font-bold text-sm bg-transparent focus:outline-none pointer-events-none">
+                                            <button class="w-8 h-8 flex items-center justify-center text-zinc-500 hover:text-black transition-colors">
+                                                <iconify-icon icon="lucide:plus" width="14"></iconify-icon>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="w-1/2 md:w-1/6 text-right">
+                                        <p class="text-xs text-zinc-400 md:hidden mb-1 uppercase tracking-wider font-bold">Total</p>
+                                        <p class="font-display font-bold text-xl">$640.00</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Item 3 -->
+                            <div class="flex flex-col md:flex-row items-start md:items-center py-8 border-b border-zinc-200 gap-6">
+                                <!-- Product Info -->
+                                <div class="w-full md:w-1/2 flex gap-6 items-start">
+                                    <a href="#" class="w-24 md:w-32 aspect-[4/5] bg-zinc-100 rounded-2xl overflow-hidden shrink-0 block relative group">
+                                        <div class="absolute top-2 left-2 px-1.5 py-0.5 bg-white/80 backdrop-blur text-[10px] font-bold rounded shadow-sm flex items-center gap-1 z-10">
+                                            <iconify-icon icon="lucide:box" class="text-blue-500"></iconify-icon> 3D
+                                        </div>
+                                        <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=800&auto=format&fit=crop" alt="Urban Protocol Shell" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                                    </a>
+                                    <div class="flex flex-col pt-1">
+                                        <span class="px-2 py-0.5 bg-black text-white text-[10px] font-bold uppercase tracking-wider rounded w-fit mb-2">FW24</span>
+                                        <a href="#" class="display-font font-bold text-xl md:text-2xl hover:text-zinc-500 transition-colors mb-1">Urban Protocol Shell</a>
+                                        <p class="text-sm text-zinc-500 mb-1">Color: Concrete</p>
+                                        <p class="text-sm text-zinc-500 mb-3">Size: L</p>
+                                        <button class="text-xs font-bold text-zinc-400 hover:text-red-500 transition-colors flex items-center gap-1 w-fit">
+                                            <iconify-icon icon="lucide:trash-2"></iconify-icon> Remove
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Price, Qty, Total -->
+                                <div class="w-full md:w-1/2 flex items-center justify-between md:justify-end gap-4 md:gap-0">
+                                    <div class="w-1/6 hidden md:block text-center font-display font-bold text-lg">$240.00</div>
+                                    
+                                    <div class="w-1/2 md:w-1/6 flex justify-start md:justify-center">
+                                        <div class="flex items-center border border-zinc-300 rounded-full px-2 py-1">
+                                            <button class="w-8 h-8 flex items-center justify-center text-zinc-500 hover:text-black transition-colors">
+                                                <iconify-icon icon="lucide:minus" width="14"></iconify-icon>
+                                            </button>
+                                            <input type="number" value="1" min="1" class="w-8 text-center font-bold text-sm bg-transparent focus:outline-none pointer-events-none">
+                                            <button class="w-8 h-8 flex items-center justify-center text-zinc-500 hover:text-black transition-colors">
+                                                <iconify-icon icon="lucide:plus" width="14"></iconify-icon>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="w-1/2 md:w-1/6 text-right">
+                                        <p class="text-xs text-zinc-400 md:hidden mb-1 uppercase tracking-wider font-bold">Total</p>
+                                        <p class="font-display font-bold text-xl">$240.00</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Order Summary -->
+                    <div class="lg:col-span-4">
+                        <div class="bg-zinc-50 border border-zinc-200 rounded-[2rem] p-8 md:p-10 sticky top-32">
+                            <h2 class="display-font text-2xl md:text-3xl font-bold mb-8 uppercase tracking-tight">Order Summary</h2>
+
+                            <!-- Discount Code -->
+                            <div class="mb-8">
+                                <label class="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-3 block">Promo / Discount Code</label>
+                                <div class="flex gap-2">
+                                    <input type="text" placeholder="Enter code here" class="flex-1 bg-white border border-zinc-200 rounded-xl px-4 py-4 text-sm font-medium focus:outline-none focus:border-black focus:ring-1 focus:ring-black transition-all placeholder:text-zinc-400">
+                                    <button class="bg-zinc-900 text-white px-6 rounded-xl text-sm font-bold hover:bg-[var(--accent)] hover:text-black transition-colors shrink-0">
+                                        Apply
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Calculation Breakdown -->
+                            <div class="space-y-4 mb-8">
+                                <div class="flex justify-between items-center text-zinc-600">
+                                    <span class="text-[15px]">Subtotal <span class="text-zinc-400 text-sm">(4 items)</span></span>
+                                    <span class="font-bold text-black">$1,065.00</span>
+                                </div>
+                                <div class="flex justify-between items-center text-zinc-600">
+                                    <span class="text-[15px]">Shipping Estimate</span>
+                                    <span class="font-bold text-black">$15.00</span>
+                                </div>
+                                <div class="flex justify-between items-center text-zinc-600 pb-6 border-b border-zinc-200">
+                                    <span class="text-[15px] flex items-center gap-1">
+                                        Estimated Tax 
+                                        <iconify-icon icon="lucide:info" width="14" class="text-zinc-400 cursor-help" title="Calculated based on shipping destination"></iconify-icon>
+                                    </span>
+                                    <span class="font-bold text-black">$85.20</span>
+                                </div>
+                            </div>
+
+                            <!-- Total -->
+                            <div class="flex justify-between items-end mb-10">
+                                <div>
+                                    <span class="font-bold text-lg uppercase tracking-wider block">Total</span>
+                                    <span class="text-xs text-zinc-500">USD</span>
+                                </div>
+                                <span class="display-font font-extrabold text-4xl md:text-5xl leading-none">$1,165.20</span>
+                            </div>
+
+                            <!-- Checkout CTA -->
+                            <a href="checkout.html" class="w-full bg-[var(--accent)] text-black font-extrabold py-5 rounded-2xl flex items-center justify-center gap-3 hover:bg-black hover:text-white transition-all duration-300 transform hover:scale-[1.02] shadow-[0_10px_20px_rgba(225,255,0,0.2)] group mb-6">
+                                <iconify-icon icon="lucide:lock" class="text-lg group-hover:text-white transition-colors"></iconify-icon>
+                                PROCEED TO CHECKOUT
+                            </a>
+
+                            <!-- Payment Icons / Trust Badges -->
+                            <div class="flex flex-col items-center">
+                                <div class="flex items-center justify-center gap-3 mb-3 text-zinc-400">
+                                    <iconify-icon icon="logos:visa" width="36" class="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all"></iconify-icon>
+                                    <iconify-icon icon="logos:mastercard" width="30" class="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all"></iconify-icon>
+                                    <iconify-icon icon="logos:amex" width="30" class="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all"></iconify-icon>
+                                    <iconify-icon icon="logos:apple-pay" width="36" class="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all"></iconify-icon>
+                                    <iconify-icon icon="logos:paypal" width="36" class="grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all"></iconify-icon>
+                                </div>
+                                <p class="text-xs text-zinc-500 font-medium flex items-center gap-1.5">
+                                    <iconify-icon icon="lucide:shield-check" class="text-green-500"></iconify-icon>
+                                    Secure 256-bit SSL encrypted checkout
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer / Contact -->
+        <footer class="bg-zinc-950 text-white pt-24 pb-8 border-t border-white/10">
+            <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8 mb-20">
+                    <!-- Brand -->
+                    <div class="lg:col-span-1">
+                        <a href="index.html" class="display-font text-4xl font-extrabold tracking-tighter mb-6 block">
+                            SANTA<span class="text-[#e1ff00]">.</span>
+                        </a>
+                        <p class="text-zinc-400 text-sm leading-relaxed max-w-xs">
+                            Curating the future of lifestyle tech and aesthetics. Designed for the bold, engineered for tomorrow.
+                        </p>
+                    </div>
+
+                    <!-- Links Group 1 -->
+                    <div>
+                        <h5 class="font-bold mb-6 tracking-wide">SHOP</h5>
+                        <ul class="space-y-4 text-zinc-400 text-sm">
+                            <li><a href="#" class="hover:text-white transition-colors">New Arrivals</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Tech & Audio</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Apparel</a></li>
+                            <li><a href="#" class="hover:text-[var(--accent)] transition-colors">Archive Sale</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Links Group 2 -->
+                    <div>
+                        <h5 class="font-bold mb-6 tracking-wide">SUPPORT</h5>
+                        <ul class="space-y-4 text-zinc-400 text-sm">
+                            <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Shipping & Returns</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Track Order</a></li>
+                            <li><a href="contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div>
+                        <h5 class="font-bold mb-6 tracking-wide">STAY IN THE LOOP</h5>
+                        <p class="text-zinc-400 text-sm mb-4">Join our newsletter for exclusive drops and 3D previews.</p>
+                        <form class="flex items-center gap-2">
+                            <input type="email" placeholder="Enter your email" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-3 text-sm focus:outline-none focus:border-white transition-colors" required>
+                            <button type="submit" class="bg-white text-black px-4 py-3 rounded-lg hover:bg-zinc-200 transition-colors">
+                                <iconify-icon icon="lucide:arrow-right"></iconify-icon>
+                            </button>
+                        </form>
+                        <div class="flex gap-4 mt-8">
+                            <a href="#" class="text-zinc-500 hover:text-white transition-colors"><iconify-icon icon="mdi:instagram" width="24"></iconify-icon></a>
+                            <a href="#" class="text-zinc-500 hover:text-white transition-colors"><iconify-icon icon="mdi:twitter" width="24"></iconify-icon></a>
+                            <a href="#" class="text-zinc-500 hover:text-white transition-colors"><iconify-icon icon="mdi:tiktok" width="24"></iconify-icon></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-zinc-800 text-xs text-zinc-500">
+                    <p>&copy; 2026 SANTA Store. All rights reserved.</p>
+                    <div class="flex gap-6 mt-4 md:mt-0">
+                        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-drawer__header">
+            <h3 style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700;">Your Cart</h3>
+            <button class="cart-drawer__close" id="cart-drawer-close"><iconify-icon icon="lucide:x"></iconify-icon></button>
+        </div>
+        <div class="cart-drawer__items" id="cart-items">
+        </div>
+        <div class="cart-drawer__footer" id="cart-footer" style="display:none;">
+            <div class="cart-total">
+                <span style="color: #a1a1aa;">Total</span>
+                <span id="cart-total-price" style="font-family: 'Cabinet Grotesk', sans-serif; font-size: 1.25rem; font-weight: 700;">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn--accent" style="width:100%; text-align:center; display:block; padding: 1rem; border-radius: 9999px; background: var(--accent); color: #fff; font-weight: 700; text-decoration: none;">Checkout</a>
+        </div>
+    </div>
+
+    <!-- Chat FAB -->
+    <button class="chat-fab" id="chat-fab" style="background: var(--accent); color: #fff;">
+        <iconify-icon icon="lucide:message-square"></iconify-icon>
+    </button>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-window__header">
+            <div class="chat-window__title">
+                <div class="chat-window__avatar" style="background: var(--accent); color: #fff;">S</div>
+                <div>
+                    <div class="chat-window__name">AI Concierge</div>
+                    <div class="chat-window__status">Online</div>
+                </div>
+            </div>
+            <button class="chat-close" id="chat-close"><iconify-icon icon="lucide:x"></iconify-icon></button>
+        </div>
+        <div class="chat-messages" id="chat-messages"></div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Ask about materials, sizing...">
+            <button class="chat-send" id="chat-send" style="background: var(--accent); color: #fff;"><iconify-icon icon="lucide:send"></iconify-icon></button>
+        </div>
+    </div>
+
+    <!-- About Drawer -->
+    <div class="about-drawer" id="about-drawer">
+        <div class="about-drawer__header">
+            <h3>Future Aesthetic</h3>
+            <button class="about-drawer__close" id="about-drawer-close">
+                <iconify-icon icon="lucide:x"></iconify-icon>
+            </button>
+        </div>
+        <div class="about-drawer__content">
+            <h4 class="text-2xl font-display font-bold mb-4">The Boundary Erased</h4>
+            <p class="text-zinc-400 mb-6 text-sm leading-relaxed">
+                SANTA. was born from a singular vision: to erase the boundary between high fashion and everyday technology. We don't just sell products; we curate artifacts for the modern era.
+            </p>
+            <p class="text-zinc-400 mb-6 text-sm leading-relaxed">
+                Our "Future Aesthetic" philosophy dictates that utility should never compromise beauty, and beauty must always serve a purpose. Welcome to the new standard.
+            </p>
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop" class="rounded-xl w-full object-cover aspect-video mt-8 mb-6" alt="Future Aesthetic">
+            <a href="about.html" class="btn btn--outline" style="width: 100%; justify-content: center;">Read Full Story</a>
+        </div>
+    </div>
+
+    <!-- Connect JS -->
+    <script src="js/script.js"></script>
+</body>
+</html>
